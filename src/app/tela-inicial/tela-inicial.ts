@@ -123,6 +123,7 @@ export class TelaInicial implements OnDestroy, AfterViewInit {
   toggleTimer() {
     this.unlockAudio();
     this.isRunning() ? this.pauseTimer() : this.startTimer();
+    this.requestNotificationPermission();
 
   }
 
@@ -181,8 +182,15 @@ export class TelaInicial implements OnDestroy, AfterViewInit {
   private handleSessionEnd() {
     const current = this.controlSession();
 
-    // 🔔 som da sessão que terminou
+    // 🔔 som da sessão que terminou, e notificação
+    try {
     this.playSound(current);
+    this.showNotification(current);} 
+    catch (e) {
+        console.error('Erro ao tocar som ou mostrar notificação:', e);
+    }
+  
+
 
     if (current === 'work') {
       this.countCycles.update(c => c + 1);
@@ -305,7 +313,44 @@ private unlockAudio() {
     .catch(() => {});
 }
 
-  ngOnDestroy() {
+// Verificar permissão de notificações
+requestNotificationPermission() {
+  if (!('Notification' in window)) { // Verifica se o navegador suporta notificações
+    console.log('Este navegador não suporta notificações.');
+    return;
+  }
+
+  Notification.requestPermission().then(permission => { // Solicita permissão ao usuário
+    console.log('Permissão:', permission);
+  });
+}
+
+showNotification(type: 'work' | 'shortBreak' | 'longBreak' = 'work') {
+
+  if (Notification.permission === 'granted') {
+
+    const titles = {
+      work: '💻 Fim do Trabalho',
+      shortBreak: '☕ Fim da Pausa Curta',
+      longBreak: '🛌 Fim da Pausa Longa'
+    };
+
+    const messages = {
+      work: 'Hora de fazer uma pausa!',
+      shortBreak: 'Hora de voltar ao foco!',
+      longBreak: 'Descanso finalizado! Vamos começar novamente!'
+    };
+
+    new Notification(titles[type], {
+      body: messages[type]
+    });
+
+  } else {
+    console.log('Permissão de notificações não concedida.');
+  }
+}
+
+ ngOnDestroy() {
     this.clearInterval();
   }
 }
