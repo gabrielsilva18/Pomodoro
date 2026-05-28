@@ -1,0 +1,38 @@
+<div class="progress-container">
+
+  <svg width="120" height="120">
+
+    <!-- fundo -->
+    <circle
+      cx="60"
+      cy="60"
+      r="50"
+      fill="none"
+      stroke="#4b5563"
+      stroke-width="10"
+    />
+
+    <!-- progresso -->
+    <circle
+      cx="60"
+      cy="60"
+      r="50"
+      fill="none"
+      [attr.stroke]="color"
+      stroke-width="10"
+
+      stroke-linecap="round"
+
+      transform="rotate(-90 60 60)"
+
+      [attr.stroke-dasharray]="circumference"
+      [attr.stroke-dashoffset]="getOffset()"
+    />
+
+  </svg>
+
+  <span class="progress-text">
+    {{ (getProgress() * 100).toFixed(0) }}%
+  </span>
+
+</div>

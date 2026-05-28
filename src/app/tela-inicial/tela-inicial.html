@@ -43,5 +43,9 @@
   <p class="status">
     {{ message() }}
   </p>
-
+  <app-progress-bar
+  [current]="remainingSeconds()"
+  [total]="getCurrentSessionDuration()"
+  [color]="getProgressColor()"
+/>
 </div>

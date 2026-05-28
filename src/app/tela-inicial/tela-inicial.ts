@@ -10,13 +10,14 @@ import {
   Renderer2,
   effect
 } from '@angular/core';
+import { ProgressBar } from '../progress-bar/progress-bar';
 
 type SessionType = 'work' | 'shortBreak' | 'longBreak';
 
 @Component({
   selector: 'app-tela-inicial',
   standalone: true,
-  imports: [],
+  imports: [ProgressBar],
   templateUrl: './tela-inicial.html',
   styleUrls: ['./tela-inicial.scss'],
 })
@@ -348,6 +349,33 @@ showNotification(type: 'work' | 'shortBreak' | 'longBreak' = 'work') {
   } else {
     console.log('Permissão de notificações não concedida.');
   }
+}
+getCurrentSessionDuration() {
+  const session = this.controlSession();
+
+  if (session === 'work') {
+    return this.workDuration();
+  }
+
+  if (session === 'shortBreak') {
+    return this.shortBreakDuration();
+  }
+
+  return this.longBreakDuration();
+}
+
+getProgressColor() {
+  const session = this.controlSession();
+
+  if (session === 'work') {
+    return '#fa4444';
+  }
+
+  if (session === 'shortBreak') {
+    return '#72d496';
+  }
+
+  return '#3e95ff';
 }
 
  ngOnDestroy() {
